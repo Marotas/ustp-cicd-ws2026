@@ -1,0 +1,15 @@
+name: spellcheck
+
+on:
+  pull_request:          # no "paths" filter, so it runs on every PR
+
+jobs:
+  spellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: streetsidesoftware/cspell-action@v8
+        with:
+          files: '**/*.md'
+          incremental_files_only: false   # check ALL .md files, not just changed ones
+          strict: true                    # fail on any spelling mistake
