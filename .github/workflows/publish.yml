@@ -15,6 +15,7 @@ concurrency:
 jobs:
   build:
     uses: ./.github/workflows/build.yml   # reuses the build workflow, no duplicated steps
+    secrets: inherit
 
   deploy:
     needs: build
