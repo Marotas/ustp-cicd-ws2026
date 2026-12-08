@@ -4,6 +4,7 @@
 [![publish](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/publish.yml/badge.svg)](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/publish.yml)
 [![release](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/release.yml/badge.svg)](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/release.yml)
 [![coverage](https://codecov.io/gh/Marotas/ustp-cicd-ws2026/branch/main/graph/badge.svg)](https://codecov.io/gh/Marotas/ustp-cicd-ws2026)
+[![spellcheck](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/spellcheck.yml/badge.svg)](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/spellcheck.yml)
 
 A Tetris web game built with TypeScript and Vite, used for the USTP CI/CD practical assignment.
 

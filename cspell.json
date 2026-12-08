@@ -1,0 +1,18 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "vscode",
+    "ustp",
+    "cicd",
+    "Marotas",
+    "Vite",
+    "Vitest",
+    "codecov",
+    "Dependabot",
+    "CODEOWNERS",
+    "npx",
+    "Tetris"
+  ],
+  "ignorePaths": ["node_modules/**", "dist/**", "coverage/**", "test-results/**"]
+}
