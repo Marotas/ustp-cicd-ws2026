@@ -1,0 +1,36 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'   # only tags like v1.0.0
+
+permissions:
+  contents: write                 # needed to create the release
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml   # reuse the build, no duplicated steps
+    secrets: inherit
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-app
+          path: web-app
+
+      - name: Zip build artifacts
+        run: cd web-app && zip -r ../ustp-cicd-tetris-${{ github.ref_name }}.zip .
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            "ustp-cicd-tetris-${{ github.ref_name }}.zip" \
+            --repo "${{ github.repository }}" \
+            --title "USTP CI/CD Tetris ${{ github.ref_name }}" \
+            --generate-notes
