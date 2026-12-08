@@ -1,31 +1,29 @@
-# Vector Blocks
+# USTP CI/CD Tetris
 
-A polished, browser-playable Tetris game built with TypeScript. Stack pieces, clear lines, and see how long you can keep the board alive.
+[![build](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/build.yml)
+[![publish](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/publish.yml/badge.svg)](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/publish.yml)
+[![release](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/release.yml/badge.svg)](https://github.com/Marotas/ustp-cicd-ws2026/actions/workflows/release.yml)
+[![coverage](https://codecov.io/gh/Marotas/ustp-cicd-ws2026/branch/main/graph/badge.svg)](https://codecov.io/gh/Marotas/ustp-cicd-ws2026)
 
-## Run locally
+A Tetris web game built with TypeScript and Vite, used for the USTP CI/CD practical assignment.
 
-```sh
-npm install
-npm run dev
-```
+**Play it here:** https://marotas.github.io/ustp-cicd-ws2026/
 
-Vite prints a local URL where you can play. To create and preview a production build:
+## Prerequisites
 
-```sh
-npm run build
-npm run preview
-```
+- Node.js 22 or newer
+- npm
 
-## How to play
+## Build locally
 
-| Action | Keys |
-| --- | --- |
-| Move | ← / → (or A / D) |
-| Soft drop | ↓ (or S) |
-| Rotate | ↑ / X (or W) |
-| Hard drop | Space |
-| Hold piece | C (or Shift) |
-| Pause / resume | P (or Escape) |
-| Restart after game over | Enter |
+    npm ci
+    npm run build
 
-On small screens, use the touch controls below the board. The game includes a seven-piece randomizer, a ghost piece, a hold slot, a five-piece preview, level progression, and a locally saved high score.
+The ready-to-use web application is written to the `dist` folder.
+To try it out, run `npx serve dist` and open the address it prints.
+
+## Run the tests
+
+    npm test
+
+Test results are written to `test-results`, coverage reports to `coverage`.
