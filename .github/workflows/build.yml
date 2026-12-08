@@ -45,3 +45,9 @@ jobs:
           path: |
             test-results/
             coverage/
+      - uses: codecov/codecov-action@v5
+        if: matrix.os == 'ubuntu-latest'      # upload once, not from both OS
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage/lcov.info
+          fail_ci_if_error: false
